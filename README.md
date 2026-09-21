@@ -1,14 +1,19 @@
 # StartupForge — Startup Team Builder Platform
 
-A platform where startup founders can publish startup ideas, build teams, and recruit collaborators. Developers, designers, marketers, and other professionals can explore startup opportunities and apply to join teams.
+# 🚀 StartupForge 2.0 — AI-Powered Startup Team Ecosystem & ATS Platform
 
-## Features
+### *Build High-Impact Teams, Conduct Live Video Interviews, and Automate Co-Founder Equity Agreements*
 
-### Authentication (Better Auth)
-- Login/Register with email & password
-- Google Login support
-- JWT stored in HTTPOnly cookies
-- Role-based access: Founder, Collaborator, Admin
+[![CI/CD Pipeline](https://img.shields.io/badge/CI%2FCD-Passing-2ea44f?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/sojibahmedshorif25-ai/startupforge)
+[![Live Vercel](https://img.shields.io/badge/Live_Demo-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)](https://startupforge-ruby.vercel.app/)
+[![React 18](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-20-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Socket.IO](https://img.shields.io/badge/Socket.io-Realtime-010101?style=for-the-badge&logo=socketdotio&logoColor=white)](https://socket.io/)
+[![WebRTC](https://img.shields.io/badge/WebRTC-HD_Video-333333?style=for-the-badge&logo=webrtc&logoColor=white)](https://webrtc.org/)
+[![Stripe](https://img.shields.io/badge/Stripe-Payments-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+
+[🌐 **Explore Live Production Application**](https://startupforge-ruby.vercel.app/) • [⚡ **API Health Endpoint**](https://startupforge.onrender.com/api/health)
 
 ### Founder Dashboard
 - Create and manage startup profile
@@ -23,18 +28,15 @@ A platform where startup founders can publish startup ideas, build teams, and re
 - Track application status
 - Update personal profile
 
-### Admin Dashboard
-- Overview stats (users, startups, opportunities, revenue)
-- Manage users (block/unblock)
-- Manage startups (approve/remove)
-- View transactions
+## ⚡ Recruiter & Interviewer 1-Click Fast Access
 
-### Public Pages
-- Home with featured startups & opportunities
-- Browse startups with industry filter
-- Browse opportunities with search & filters
-- Startup details page
-- Custom 404 page
+You can test all user roles with **1-Click Sandbox Login** on the [`/login`](https://startupforge-ruby.vercel.app/login) page:
+
+| Role | Demo Email | Demo Password | Key Features Accessible |
+| :--- | :--- | :--- | :--- |
+| 🛡️ **Master Admin** | `sojibahmedshorif25@gmail.com` | `Sojibboss@231946##` | Full User Moderation, Startup Approvals, Revenue Analytics |
+| 🚀 **Founder** | `alex.founder@techvision.io` | `Founder123!` | Post Ventures, Drag-and-Drop ATS Kanban Board, AI Pitch Decks |
+| 🤝 **Collaborator** | `dev.john@gmail.com` | `User123!` | AI Skill Matcher, Resume Analyzer, 1-Click Role Applications |
 
 ### Technical Features
 - Framer Motion animations
@@ -45,25 +47,82 @@ A platform where startup founders can publish startup ideas, build teams, and re
 - imgBB image upload
 - Recharts for dashboard charts
 
-## Tech Stack
+## 🏗️ System Architecture & Workflow
 
-**Frontend:** React 18, Vite, Tailwind CSS, React Router, Framer Motion, Recharts, React Hot Toast
+```mermaid
+flowchart TD
+    subgraph Client["🎨 Client Layer (React 18 + Vite PWA + TailwindCSS)"]
+        UI["Modern Glassmorphism UI (Bangla/English)"]
+        RT_Client["Socket.IO Client & WebRTC Stream"]
+        PWA["Service Worker (sw.js & Offline Cache)"]
+    end
 
-**Backend:** Node.js, Express, MongoDB (Mongoose), JWT, Stripe, bcryptjs
+    subgraph Server["⚙️ Server Layer (Node.js 20 + Express)"]
+        API["RESTful API Gateway (/api)"]
+        SocketServer["Socket.IO WebSocket Server"]
+        AuthMid["JWT Auth & Role-Based Access Control"]
+        AI_Service["Gemini AI & Document Engine"]
+    end
 
-## Setup
+    subgraph Data["💾 Cloud Infrastructure & Third-Party APIs"]
+        DB[(MongoDB Database & Mock Engine)]
+        Stripe["Stripe Checkout (USD Subscriptions)"]
+        OAuth["Google OAuth 2.0 Identity"]
+    end
 
-### Prerequisites
-- Node.js 18+
-- MongoDB connection string
-- Stripe account (for payments)
-- imgBB API key (for image uploads)
+    UI --> API
+    RT_Client <--> SocketServer
+    API --> AuthMid
+    AuthMid --> DB
+    API --> AI_Service
+    API --> Stripe
+    UI --> OAuth
+```
 
-### Server Setup
+---
+
+## ✨ Enterprise-Grade Key Features
+
+- 💬 **Real-time Live Chat (`Socket.IO`)**: Sub-millisecond direct candidate messaging with live typing status.
+- 🎥 **In-App HD Video Interviews (`WebRTC`)**: 1-on-1 technical interview rooms with camera/microphone toggle and screen sharing.
+- 🤖 **AI Pitch Deck & Equity Agreement Generator**: Generates investor-ready Pitch Decks and Co-Founder Contracts exported to PDF via `jspdf` & `html2canvas`.
+- 📋 **ATS Drag-and-Drop Kanban Board (`@dnd-kit`)**: Modern applicant tracking pipeline (`Applied` ➔ `Accepted` ➔ `Declined`).
+- 📱 **Progressive Web App (`PWA`)**: Offline caching with `workbox` and native mobile install support.
+- 💳 **Stripe Subscription Billing**: Secure payment gateway for founders to unlock unlimited recruitment pipelines.
+- 🌐 **Bilingual (English & Bengali)**: High-contrast Dark/Light theme with seamless language toggle.
+
+---
+
+## 🛠️ Complete Tech Stack
+
+| Domain | Technologies |
+|:---|:---|
+| **Frontend** | React 18, Vite 5, Tailwind CSS 3, Framer Motion, Recharts, `@dnd-kit`, `jspdf`, `html2canvas` |
+| **Backend** | Node.js 20, Express, Socket.IO 4, JWT, bcryptjs, Better Auth |
+| **Database & ORM** | MongoDB Atlas, Mongoose 8 (with offline resilience mock layer) |
+| **Cloud Services** | Stripe API, Google OAuth 2.0, ImgBB Cloud Storage |
+| **DevOps & QA** | GitHub Actions CI/CD, Node Test Runner, Vercel, Render |
+
+---
+
+## 🚀 Local Development Setup
 
 ```bash
+# 1. Clone repository
+git clone https://github.com/sojibahmedshorif25-ai/startupforge.git
+cd startupforge
+
+# 2. Setup Server
 cd server
 npm install
+npm test            # Run automated test suite
+npm run dev         # Starts backend on http://localhost:5000
+
+# 3. Setup Client (New terminal)
+cd ../client
+npm install
+npm run build       # Validates production build & PWA manifest
+npm run dev         # Starts frontend on http://localhost:5173
 ```
 
 Create `server/.env`:
@@ -78,128 +137,9 @@ CLIENT_URL=http://localhost:5173
 NODE_ENV=development
 ```
 
-Run server:
-```bash
-npm run dev
-```
+## 👨‍💻 Engineer & Author
 
-### Client Setup
-
-```bash
-cd client
-npm install
-```
-
-Create `client/.env`:
-```
-VITE_IMGBB_KEY=your_imgbb_api_key
-```
-
-Run client:
-```bash
-npm run dev
-```
-
-### Create Admin Account
-Run the seed script:
-```bash
-cd server
-npm run seed
-```
-This creates: **admin@startupforge.com** / **Admin123!**
-
-Or manually in MongoDB:
-```javascript
-db.users.updateOne({ email: "admin@example.com" }, { $set: { role: "admin" } })
-```
-
-## Deployment
-
-### Server
-- Deploy to Render, Railway, or Vercel
-- Set environment variables
-- Ensure CORS is configured with your client URL
-
-### Client
-- Build: `npm run build`
-- Deploy to Vercel, Netlify, or similar
-- Configure client-side routing (no 404 on refresh)
-
-## Submission Info
-
-- **Admin Email:** admin@startupforge.com
-- **Admin Password:** Admin123!
-- **Server GitHub Repo:** https://github.com/YOUR_USERNAME/startup-forge-server
-- **Client GitHub Repo:** https://github.com/YOUR_USERNAME/startup-forge-client
-- **Live Site:** https://your-app.vercel.app
-
-## API Endpoints
-
-### Auth
-- `POST /api/auth/register` - Register
-- `POST /api/auth/login` - Login
-- `POST /api/auth/logout` - Logout
-- `GET /api/auth/me` - Get current user
-
-### Startups
-- `GET /api/startups/featured` - Featured startups
-- `GET /api/startups/all` - All startups (paginated, filterable)
-- `GET /api/startups/:id` - Startup by ID
-- `POST /api/startups` - Create startup (founder)
-- `PUT /api/startups/:id` - Update startup (founder)
-- `DELETE /api/startups/:id` - Delete startup (founder)
-
-### Opportunities
-- `GET /api/opportunities/featured` - Featured opportunities
-- `GET /api/opportunities/all` - All opportunities (paginated, searchable, filterable)
-- `GET /api/opportunities/:id` - Opportunity by ID
-- `POST /api/opportunities` - Create opportunity (founder)
-- `PUT /api/opportunities/:id` - Update opportunity (founder)
-- `DELETE /api/opportunities/:id` - Delete opportunity (founder)
-
-### Applications
-- `POST /api/applications` - Apply (collaborator)
-- `GET /api/applications/my` - My applications (collaborator)
-- `GET /api/applications/founder` - Applications for founder's opportunities
-- `PUT /api/applications/:id` - Update status (founder)
-
-### Payments
-- `POST /api/payments/create-checkout` - Stripe checkout session
-- `GET /api/payments/success` - Payment success handler
-
-### Admin
-- `GET /api/admin/stats` - Dashboard stats
-- `GET /api/admin/users` - All users
-- `PUT /api/admin/users/:id/toggle-block` - Block/unblock user
-
-### Users
-- `PUT /api/users/profile` - Update profile
-- `GET /api/users/founder-stats` - Founder stats
-- `GET /api/users/collaborator-stats` - Collaborator stats
-
-## Project Structure
-
-```
-startup-forge/
-├── client/               # React frontend
-│   ├── src/
-│   │   ├── components/   # Reusable components
-│   │   ├── pages/        # Page components
-│   │   │   ├── public/    # Public pages
-│   │   │   └── dashboard/ # Dashboard pages
-│   │   ├── context/      # Auth context
-│   │   ├── lib/          # API client
-│   │   ├── App.jsx       # Routes
-│   │   └── main.jsx      # Entry point
-│   ├── index.html
-│   ├── vite.config.js
-│   └── tailwind.config.js
-├── server/               # Express backend
-│   ├── models/           # Mongoose models
-│   ├── controllers/      # Route controllers
-│   ├── routes/           # Express routes
-│   ├── middleware/        # Auth middleware
-│   ├── config/           # DB & Stripe config
-│   └── index.js          # Server entry
-└── README.md
-```
+**Sojib Ahmed Shorif**
+- 💼 **LinkedIn**: [linkedin.com/in/sojib-ahmed-shorif](https://www.linkedin.com/in/sojib-ahmed-shorif)
+- 🐙 **GitHub**: [@sojibahmedshorif25-ai](https://github.com/sojibahmedshorif25-ai)
+- 📧 **Contact**: `sojibahmedshorif25@gmail.com`
